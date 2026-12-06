@@ -1,6 +1,8 @@
 # llm-wiki-vault
 
 > Turn an Obsidian vault into a knowledge base that maintains itself — and turn a single chat entry into sorted drawers instead of a scrolling black hole.
+>
+> 把 Obsidian 知识库变成会自己生长的系统；把单入口聊天变成一排抽屉，而不是滚不到头的消息流。
 
 [![CI](https://github.com/KenLuo888/llm-wiki-vault/actions/workflows/ci.yml/badge.svg)](https://github.com/KenLuo888/llm-wiki-vault/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -170,6 +172,10 @@ Healthy targets: frontmatter coverage 100% in active folders, orphans 0 (or <2%)
 ## Why not just Dataview?
 
 Dataview is a view. This kit writes durable artifacts: stable paths, git-diffable indexes, weekly reports and an audit trail that exists even when Obsidian is closed. Use both if you like — the generated files are plain Markdown.
+
+## Use it as an OpenClaw skill
+
+The toolkit ships a bilingual agent skill: [`skills/vault-kit/SKILL.md`](skills/vault-kit/SKILL.md). Point OpenClaw at this repository (or copy the folder into your workspace `skills/`) and the agent gets the workflow, commands and guardrails in one file.
 
 ## Optional: OpenClaw capture plugin
 
