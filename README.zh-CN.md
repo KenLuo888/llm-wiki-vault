@@ -79,6 +79,8 @@ node scripts/demo.mjs
 
 ## 快速开始
 
+> 想把安装说明直接转给朋友：见 [`docs/SHARE.zh-CN.md`](docs/SHARE.zh-CN.md)，含三步安装、Windows 命令和一段可复制的转发文案。
+
 ```bash
 cp config.example.json vault.config.json
 # 改 vault / indexDirs / themes / inbox.captureRoot / inbox.volumes
