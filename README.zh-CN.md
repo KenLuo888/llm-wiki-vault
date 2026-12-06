@@ -79,6 +79,15 @@ node scripts/demo.mjs
 
 ## 快速开始
 
+0. **从 ClawHub 安装**（或 clone 本仓）
+
+   ```bash
+   clawhub install vault-kit      # 知识库维护
+   clawhub install chat-inbox     # 聊天单入口收件箱
+   ```
+
+   每个 skill 自带脚本和 `config.example.json`，装完即用。
+
 > 想把安装说明直接转给朋友：见 [`docs/SHARE.zh-CN.md`](docs/SHARE.zh-CN.md)，含三步安装、Windows 命令和一段可复制的转发文案。
 
 ```bash

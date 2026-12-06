@@ -88,6 +88,15 @@ The demo builds a throwaway vault, runs the whole pipeline, prints the generated
 
 ## Quick start
 
+0. **Install from ClawHub** (or clone this repo)
+
+   ```bash
+   clawhub install vault-kit      # vault maintenance
+   clawhub install chat-inbox     # one-entry chat inbox
+   ```
+
+   Each skill is self-contained: scripts and `config.example.json` ship inside the skill folder.
+
 1. **Copy the config and point it at your vault**
 
    ```bash

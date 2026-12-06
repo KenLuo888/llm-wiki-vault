@@ -9,6 +9,23 @@ description: "Chinese: 把任意聊天通道（微信/Telegram/Slack/Discord/web
 
 Bilingual skill for the one-entry inbox half of [llm-wiki-vault](https://github.com/KenLuo888/llm-wiki-vault). **WeChat is an example, not a requirement.**
 
+## Why / 为什么
+
+**English:** A knowledge base that grows itself starts with capture. One entry, many drawers: every message from every channel lands in append-only JSONL first, then gets sorted into todo / work / life / ideas — with an audit trail and a path for every item. Essential for anyone who lives in chat and thinks in Markdown.
+
+**中文：** 会自己长大的知识库，从「先接住」开始。一个入口，多个抽屉：所有通道的消息先落只增 JSONL，再按待办 / 工作 / 生活 / 想法分拣——每条都有路径、可审计。凡是在聊天里做决定、用 Markdown 想事情的人，人人必备。
+
+## Install / 安装
+
+```bash
+clawhub install chat-inbox
+cp config.example.json vault.config.json
+# optional capture plugin:
+openclaw plugins install --link "<skill-dir>/plugin/chat-inbox" --force
+```
+
+Scripts, the config example, and the optional OpenClaw plugin are bundled inside this skill folder. Run every command below from the folder that contains this `SKILL.md` (for example `skills/chat-inbox/`). · 脚本、配置样例和可选采集插件都已随 skill 打包；下面所有命令都在本 `SKILL.md` 所在目录执行（例如 `skills/chat-inbox/`）。
+
 ## English
 
 **When to use** — the user wants messages from one or more chat channels archived into drawers, a todo list, or a daily inbox page.
@@ -24,6 +41,7 @@ inbound message -> JSONL (append-only, fail-open) -> rules/prefixes -> Markdown 
 **Commands**
 
 ```bash
+cd <skill-dir>                 # folder containing this SKILL.md
 node bin/vault.mjs triage
 node scripts/inbox-triage.mjs --audit
 node scripts/inbox-triage.mjs --selftest

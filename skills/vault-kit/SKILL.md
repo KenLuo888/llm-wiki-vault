@@ -9,6 +9,22 @@ description: "Chinese: 维护自增长 Markdown/Obsidian 知识库时用：先�
 
 Bilingual skill for the vault-maintenance half of [llm-wiki-vault](https://github.com/KenLuo888/llm-wiki-vault).
 
+## Why / 为什么
+
+**English:** A knowledge base that grows itself. Every run finds orphan pages, surfaces uncompiled sources, and regenerates indexes and theme hubs — so the vault gets easier to navigate the longer you use it. Not another folder scheme; a maintenance loop. Essential for anyone who thinks in Markdown.
+
+**中文：** 一个会自己长大的知识库。每次运行都会找出孤儿页、列出未编译原文、重建索引与主题枢纽——用得越久，库越好找。不是又一套文件夹，而是一套维护闭环。凡是用 Markdown 思考的人，人人必备。
+
+## Install / 安装
+
+```bash
+clawhub install vault-kit
+cp config.example.json vault.config.json
+# edit vault / indexDirs / themes, or point VAULT_CONFIG at your config
+```
+
+Scripts and `config.example.json` are bundled inside this skill folder. Run every command below from the folder that contains this `SKILL.md` (for example `skills/vault-kit/`). · 脚本与配置样例已随 skill 打包；下面所有命令都在本 `SKILL.md` 所在目录执行（例如 `skills/vault-kit/`）。
+
 ## English
 
 **When to use** — the user asks to organize a vault, compile sources, find orphan pages, find uncompiled raw notes, or refresh indexes and theme hubs.
