@@ -1,5 +1,7 @@
 ---
 name: vault-kit
+homepage: https://github.com/KenLuo888/llm-wiki-vault
+metadata: {"openclaw":{"emoji":"📚"}}
 description: "Chinese: 维护自增长 Markdown/Obsidian 知识库时用：先跑只读报告（孤儿页、待编译队列），再生成目录索引、主题枢纽与大目录 README；生成文件不改，改源头。English: Use when maintaining a self-growing Markdown/Obsidian vault — run read-only reports first (orphans, ingest queue), then generate folder indexes, theme hubs and large-folder READMEs; never edit generated files, fix the source."
 ---
 

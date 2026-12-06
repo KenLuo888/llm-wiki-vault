@@ -11,6 +11,8 @@
 
 English · [中文](README.zh-CN.md)
 
+> If this saves you time, a star helps other people find it. · 如果它帮你省了时间，点个 star 能让更多人看到。
+
 ---
 
 ## The problem

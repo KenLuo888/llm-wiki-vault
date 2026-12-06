@@ -1,5 +1,7 @@
 ---
 name: chat-inbox
+homepage: https://github.com/KenLuo888/llm-wiki-vault
+metadata: {"openclaw":{"emoji":"🗂️"}}
 description: "Chinese: 把任意聊天通道（微信/Telegram/Slack/Discord/webchat 等）的入站消息采集并分拣到 Markdown 收件箱时用：JSONL 采集 → 规则分拣 → 待办/工作/生活/想法；含 audit、selftest、纠错与排障。English: Use when capturing inbound messages from any chat channel (WeChat, Telegram, Slack, Discord, webchat) and triaging them into Markdown inbox drawers — JSONL capture, rule-based triage, todo/work/life/ideas sections, with audit, selftest, correction and troubleshooting."
 ---
 
