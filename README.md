@@ -32,7 +32,7 @@ flowchart LR
   A[Article / link / meeting] --> B[raw/<br/>original, immutable]
   B --> C[wiki/<br/>compiled knowledge]
   C --> D[Business folders<br/>conclusions only]
-  E[Chat / WeChat / any channel] --> F[raw-YYYY-MM-DD.jsonl<br/>captured before the model]
+  E[Any chat channel<br/>Telegram / Slack / Discord / WeChat] --> F[raw-YYYY-MM-DD.jsonl<br/>captured before the model]
   F --> G[00 Inbox<br/>todo / work / life / ideas]
   G --> D
   D --> H[Home + README + _index.md]
@@ -139,6 +139,12 @@ Only `ts` and `content` are required. Duplicate `messageId` values are dropped.
 
 Chinese prefixes work the same way — set `工:` `生:` `办:` `记:` in `inbox.prefixes`.
 
+### Any channel, not just WeChat
+
+The triage script is channel-agnostic: it reads `<captureRoot>/<channel>/raw-*.jsonl` for every channel listed in `inbox.channels`. Name them `telegram`, `slack`, `discord`, `webchat`, `wechat` — whatever your gateway reports. When more than one channel is configured, each line is labelled with its source.
+
+Any producer that appends JSONL works; OpenClaw is optional. WeChat is the reference channel because that is where the original setup ran.
+
 ### Receipt rule
 
 Every archived message gets a receipt with a **path**:
@@ -173,17 +179,22 @@ Healthy targets: frontmatter coverage 100% in active folders, orphans 0 (or <2%)
 
 Dataview is a view. This kit writes durable artifacts: stable paths, git-diffable indexes, weekly reports and an audit trail that exists even when Obsidian is closed. Use both if you like — the generated files are plain Markdown.
 
-## Use it as an OpenClaw skill
+## Use it as OpenClaw skills
 
-The toolkit ships a bilingual agent skill: [`skills/vault-kit/SKILL.md`](skills/vault-kit/SKILL.md). Point OpenClaw at this repository (or copy the folder into your workspace `skills/`) and the agent gets the workflow, commands and guardrails in one file.
+The toolkit ships two bilingual agent skills. Point OpenClaw at this repository (or copy the folders into your workspace `skills/`) and the agent gets the workflow, commands and guardrails:
+
+- [`skills/vault-kit/SKILL.md`](skills/vault-kit/SKILL.md) — indexes, orphan and ingest reports, themes, hubs.
+- [`skills/chat-inbox/SKILL.md`](skills/chat-inbox/SKILL.md) — capture and triage from any chat channel.
+
+They are separate on purpose: ingestion and inbox triage have different triggers, and loading both every time wastes context.
 
 ## Optional: OpenClaw capture plugin
 
-`plugin/wechat-inbox/` is a small OpenClaw plugin that appends every inbound message to `~/.openclaw/state/inbox-capture/<channel>/raw-YYYY-MM-DD.jsonl` before the model sees it.
+`plugin/chat-inbox/` is a small OpenClaw plugin that appends every inbound message — from **any** channel — to `~/.openclaw/state/inbox-capture/<channel>/raw-YYYY-MM-DD.jsonl` before the model sees it.
 
 ```bash
-openclaw plugins install --link "$PWD/plugin/wechat-inbox" --force
-openclaw plugins enable wechat-inbox
+openclaw plugins install --link "$PWD/plugin/chat-inbox" --force
+openclaw plugins enable chat-inbox
 ```
 
 Any other tool that can append JSONL works too — the triage stage only cares about the file contract.
@@ -200,7 +211,7 @@ scripts/wiki-themes.mjs  theme hubs + backlink blocks
 scripts/hub-index.mjs    README indexes for large folders
 scripts/inbox-triage.mjs JSONL -> inbox drawers
 scripts/demo.mjs         throwaway end-to-end demo
-plugin/wechat-inbox/     optional OpenClaw capture plugin
+plugin/chat-inbox/       optional OpenClaw capture plugin (any channel)
 launchd/                 macOS scheduling templates
 docs/                    method, inbox contract, setup
 ```

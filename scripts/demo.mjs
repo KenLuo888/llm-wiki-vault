@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "llm-wiki-vault-demo-"));
 const vault = path.join(root, "vault");
-const capture = path.join(root, "capture", "demo");
+const capture = path.join(root, "capture");
 const w = (p, s) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, s, "utf8"); };
 
 w(path.join(vault, "Home.md"), "# Home\n\n- [[10 Work/Work|Work]]\n- [[20 Projects/Alpha|Alpha]]\n- [[30 Notes/Welcome|Welcome]]\n- [[wiki/llm-wiki|LLM wiki]]\n");
@@ -30,10 +30,15 @@ const rows = [
   { ts: "2026-01-05T18:02:00+08:00", channel: "demo", messageId: "m3", content: "l: dinner with family" },
   { ts: "2026-01-05T21:30:00+08:00", channel: "demo", messageId: "m4", content: "i: what if we launch a CLI" },
   { ts: "2026-01-06T08:40:00+08:00", channel: "demo", messageId: "m5", content: "launch roadmap for Alpha" },
-  { ts: "2026-01-06T08:41:00+08:00", channel: "demo", messageId: "m6", content: "ok" }
+  { ts: "2026-01-06T08:41:00+08:00", channel: "demo", messageId: "m6", content: "ok" },
+  { ts: "2026-01-06T09:10:00+08:00", channel: "telegram", messageId: "t1", content: "w: telegram client call at 3pm" }
 ];
-w(path.join(capture, "raw-2026-01-05.jsonl"), rows.filter((r) => r.ts.startsWith("2026-01-05")).map((r) => JSON.stringify(r)).join("\n") + "\n");
-w(path.join(capture, "raw-2026-01-06.jsonl"), rows.filter((r) => r.ts.startsWith("2026-01-06")).map((r) => JSON.stringify(r)).join("\n") + "\n");
+for (const ch of ["demo", "telegram"]) {
+  for (const day of ["2026-01-05", "2026-01-06"]) {
+    const rs = rows.filter((r) => r.channel === ch && r.ts.startsWith(day));
+    if (rs.length) w(path.join(capture, ch, "raw-" + day + ".jsonl"), rs.map((r) => JSON.stringify(r)).join("\n") + "\n");
+  }
+}
 
 const cfg = {
   vault, locale: "en", owner: "me",
@@ -46,7 +51,7 @@ const cfg = {
     { slug: "business", title: "Business", desc: "Launches and growth", patterns: ["launch|pricing|market"] }
   ],
   inbox: {
-    enabled: true, channel: "demo", captureRoot: path.join(root, "capture"), outDir: "00 Inbox/Inbox",
+    enabled: true, channels: ["demo", "telegram"], captureRoot: path.join(root, "capture"), outDir: "00 Inbox/Inbox",
     prefixes: [{ token: "w", area: "work" }, { token: "l", area: "life" }, { token: "t", kind: "todo" }, { token: "i", kind: "idea" }],
     volumes: [{ id: "10", label: "10 Work", hub: "[[10 Work/Work]]", keywords: ["client", "invoice"] }, { id: "20", label: "20 Projects", hub: "[[20 Projects/Projects]]", keywords: ["launch", "roadmap"] }],
     lifeKeywords: ["family", "dinner", "weather"],

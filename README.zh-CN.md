@@ -111,6 +111,8 @@ node bin/vault.mjs themes
 
 **回执规则：每条归档必须带路径。没有路径 = 没归档。**
 
+**不限微信。** 分拣脚本只认目录约定，`inbox.channels` 里写什么通道就分拣什么：`telegram`、`slack`、`discord`、`webchat`、`wechat` 都行。配了多个通道时，每行会标出来源。任何能追加 JSONL 的工具都能接入，OpenClaw 不是必须的。
+
 ## 让它长起来的规则
 
 - 脚本**不得**把 `draft` 升成 `current`；只有人能拍板。
@@ -135,11 +137,11 @@ Dataview 是「查看时查询」；这套工具产出「落盘的资产」：�
 
 ## 可选：OpenClaw 采集插件
 
-`plugin/wechat-inbox/` 是一个很小的 OpenClaw 插件，在模型看到消息之前把每条入站消息追加到 JSONL。
+`plugin/chat-inbox/` 是一个很小的 OpenClaw 插件，在模型看到消息之前把**任意通道**的入站消息追加到 JSONL。
 
 ```bash
-openclaw plugins install --link "$PWD/plugin/wechat-inbox" --force
-openclaw plugins enable wechat-inbox
+openclaw plugins install --link "$PWD/plugin/chat-inbox" --force
+openclaw plugins enable chat-inbox
 ```
 
 不用 OpenClaw 也行：任何能往 JSONL 追加消息的工具都兼容，分拣层只认文件契约。

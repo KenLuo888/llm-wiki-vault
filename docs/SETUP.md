@@ -22,7 +22,7 @@ cp config.example.json vault.config.json
 | `maintenanceDir` | Report output, default `00 Inbox/Maintenance`. |
 | `hubs` | Folders that get a generated `README.md`, with `groupBy: month` or `folder`. |
 | `themes` | Wiki clusters: `slug`, `title`, `desc`, `patterns` (regex). |
-| `inbox` | Capture root, channel, output folder, prefixes, volumes, keywords. |
+| `inbox` | Capture root, `channels` (one or many), output folder, prefixes, volumes, keywords. |
 
 `vault.config.json` is gitignored by default. Keep one per machine.
 
@@ -66,12 +66,12 @@ Repeat for `com.example.inbox-triage.plist`. Logs go to `/tmp/llm-wiki-vault-*.l
 ## 4. Optional: OpenClaw capture plugin
 
 ```bash
-openclaw plugins install --link "$PWD/plugin/wechat-inbox" --force
-openclaw plugins enable wechat-inbox
-openclaw plugins inspect wechat-inbox --runtime --json
+openclaw plugins install --link "$PWD/plugin/chat-inbox" --force
+openclaw plugins enable chat-inbox
+openclaw plugins inspect chat-inbox --runtime --json
 ```
 
-Verify with a real message on the target channel:
+The plugin hooks `message_received` and writes under `ctx.channelId`, so it works for WeChat, Telegram, Slack, Discord, webchat and any other OpenClaw channel. Verify with a real message on the target channel:
 
 ```bash
 find ~/.openclaw/state/inbox-capture -name "raw-*.jsonl" -newermt "-5 minutes"
@@ -95,4 +95,4 @@ A plugin that loads is not proof. A new JSONL line is proof.
 | Index missing pages | They may be `status: superseded`; that is intentional. |
 | Orphans look wrong | Links from `Home.md`, `README.md` and `_index.md` count; confirm those files exist. |
 | Ingest queue too large | Use the manual allowlist for ambiguous names; do not trust filename matching alone. |
-| Triage writes nothing | Confirm JSONL exists and `inbox.channel` matches the folder name. |
+| Triage writes nothing | Confirm JSONL exists and the folder name is listed in `inbox.channels`. |

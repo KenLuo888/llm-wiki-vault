@@ -39,6 +39,21 @@ One JSON object per line:
 
 The capture layer must be **fail-open**: if writing fails, the message still reaches the user. Capture is a side channel, never a gate.
 
+## Channels
+
+Channel names are arbitrary folder names. Configure one or many:
+
+```json
+"inbox": { "channels": ["wechat", "telegram", "slack"], ... }
+```
+
+- One folder per channel: `<captureRoot>/telegram/raw-2026-01-05.jsonl`.
+- Deduplication is scoped per channel, so identical message IDs across channels do not collide.
+- With more than one channel, rendered lines are prefixed with `[channel]`.
+- Any tool can feed the pipeline by appending JSONL. OpenClaw, a webhook, a cron job and a shell alias are all valid producers.
+
+WeChat is the reference channel because the original workflow ran there; it has no special status in the code.
+
 ## Rules
 
 Configured in `vault.config.json` under `inbox`:
@@ -77,7 +92,7 @@ rawRows = ignored + filed + unparsed
 
 | Symptom | Check |
 |---|---|
-| No new inbox entries | Is capture writing new lines? Is `captureRoot/channel` correct? Run triage manually. |
+| No new inbox entries | Is capture writing new lines? Is the folder name in `inbox.channels`? Run triage manually. |
 | Counts do not balance | Look at `unparsed`; inspect malformed JSON lines. |
 | Everything lands in unsorted | Add keywords or use prefixes; do not rely on memory. |
 | Pages keep losing edits | Generated files were edited by hand. Fix the source and re-run. |

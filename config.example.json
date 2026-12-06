@@ -20,7 +20,7 @@
   ],
   "inbox": {
     "enabled": true,
-    "channel": "openclaw-weixin",
+    "channels": ["openclaw-weixin"],
     "captureRoot": "~/.openclaw/state/inbox-capture",
     "outDir": "00 Inbox/Inbox",
     "prefixes": [

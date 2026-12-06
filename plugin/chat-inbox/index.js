@@ -22,9 +22,9 @@ function remember(id) {
 }
 
 export default definePluginEntry({
-  id: "wechat-inbox",
-  name: "WeChat Inbox Capture",
-  description: "Append every inbound message to a durable JSONL inbox before the model runs.",
+  id: "chat-inbox",
+  name: "Chat Inbox Capture",
+  description: "Append every inbound message from any channel to a durable JSONL inbox before the model runs.",
   register(api) {
     api.on("message_received", (event, ctx) => {
       try {
@@ -50,7 +50,7 @@ export default definePluginEntry({
         mkdirSync(dir, { recursive: true });
         appendFileSync(join(dir, `raw-${localDay(ts)}.jsonl`), JSON.stringify(row) + "\n", "utf8");
       } catch (err) {
-        try { api.logger?.warn?.(`[wechat-inbox] capture failed: ${err?.message || err}`); } catch {}
+        try { api.logger?.warn?.(`[chat-inbox] capture failed: ${err?.message || err}`); } catch {}
       }
     }, { eligibleTriggers: ["user"] });
   },

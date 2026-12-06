@@ -40,6 +40,7 @@ function loadCfg() {
 const cfg = loadCfg();
 const S = STR[cfg.locale === "zh" ? "zh" : "en"];
 const INBOX = cfg.inbox || {};
+const CHANNELS = [...new Set((Array.isArray(INBOX.channels) && INBOX.channels.length ? INBOX.channels : [INBOX.channel || "default"]).map(String))];
 
 function pad(n) { return String(n).padStart(2, "0"); }
 function dayKey(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
@@ -98,24 +99,28 @@ function classify(rawText) {
 }
 
 function readRows() {
-  const dir = path.join(expandHome(INBOX.captureRoot || ""), INBOX.channel || "default");
+  const root = expandHome(INBOX.captureRoot || "");
   const out = { rows: [], bad: 0, files: 0 };
-  if (!fs.existsSync(dir)) return out;
   const seen = new Set();
-  for (const name of fs.readdirSync(dir).filter((n) => /^raw-\d{4}-\d{2}-\d{2}\.jsonl$/.test(n)).sort()) {
-    out.files++;
-    const text = fs.readFileSync(path.join(dir, name), 'utf8');
-    for (const line of text.split("\n")) {
-      if (!line.trim()) continue;
-      let row;
-      try { row = JSON.parse(line); } catch { out.bad++; continue; }
-      if (!row || typeof row.content !== "string" || !row.content.trim()) continue;
-      const id = String(row.messageId || crypto.createHash("sha1").update(row.ts + "|" + (row.senderId || "") + "|" + row.content).digest("hex"));
-      if (seen.has(id)) continue;
-      seen.add(id);
-      const ts = new Date(row.ts);
-      if (Number.isNaN(ts.getTime())) { out.bad++; continue; }
-      out.rows.push({ id, ts, content: row.content });
+  for (const ch of CHANNELS) {
+    const dir = path.join(root, ch);
+    if (!fs.existsSync(dir)) continue;
+    for (const name of fs.readdirSync(dir).filter((n) => /^raw-\d{4}-\d{2}-\d{2}\.jsonl$/.test(n)).sort()) {
+      out.files++;
+      const text = fs.readFileSync(path.join(dir, name), 'utf8');
+      for (const line of text.split("\n")) {
+        if (!line.trim()) continue;
+        let row;
+        try { row = JSON.parse(line); } catch { out.bad++; continue; }
+        if (!row || typeof row.content !== "string" || !row.content.trim()) continue;
+        const id = String(row.messageId || crypto.createHash("sha1").update(row.ts + "|" + (row.senderId || "") + "|" + row.content).digest("hex"));
+        const key = ch + "|" + id;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const ts = new Date(row.ts);
+        if (Number.isNaN(ts.getTime())) { out.bad++; continue; }
+        out.rows.push({ id, channel: row.channel || ch, ts, content: row.content });
+      }
     }
   }
   out.rows.sort((a, b) => a.ts - b.ts);
@@ -124,7 +129,8 @@ function readRows() {
 
 function lineOf(x, prefix) {
   const vol = x.volume ? "[" + x.volume.label + "] " : "";
-  return "- " + (prefix || "") + clock(x.ts) + " " + vol + oneLine(x.body || x.content) + "  <!-- id:" + x.id.slice(0, 12) + " -->";
+  const ch = CHANNELS.length > 1 && x.channel ? "[" + x.channel + "] " : "";
+  return "- " + (prefix || "") + clock(x.ts) + " " + ch + vol + oneLine(x.body || x.content) + "  <!-- id:" + x.id.slice(0, 12) + " -->";
 }
 
 function renderDay(day, items) {
@@ -193,10 +199,10 @@ function run() {
   rd.push("");
   if (!DRY) writeIfChanged(path.join(outRoot, "README.md"), rd.join("\n"));
   if (AUDIT) {
-    const stats = { channel: INBOX.channel, files, rawRows: rows.length, ignored: ignored.length, filed: items.length, unparsed: bad, days: days.length, todos: todos.length };
+    const stats = { channels: CHANNELS, files, rawRows: rows.length, ignored: ignored.length, filed: items.length, unparsed: bad, days: days.length, todos: todos.length };
     console.log(JSON.stringify(stats, null, 2));
   } else {
-    console.log("[inbox-triage] rows=" + rows.length + " days=" + days.length + " todos=" + todos.length + " unparsed=" + bad + (DRY ? " (dry-run)" : ""));
+    console.log("[inbox-triage] channels=" + CHANNELS.join(",") + " rows=" + rows.length + " days=" + days.length + " todos=" + todos.length + " unparsed=" + bad + (DRY ? " (dry-run)" : ""));
   }
   if (bad > 0) process.exitCode = 2;
 }

@@ -1,7 +1,7 @@
 {
-  "name": "wechat-inbox",
+  "name": "chat-inbox",
   "version": "1.0.0",
-  "description": "Deterministic inbound message capture for OpenClaw (code, not memory)",
+  "description": "Deterministic inbound message capture for any OpenClaw channel (code, not memory)",
   "type": "module",
   "main": "index.js",
   "openclaw": { "extensions": ["./index.js"] },
