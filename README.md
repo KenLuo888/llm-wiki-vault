@@ -145,6 +145,8 @@ The triage script is channel-agnostic: it reads `<captureRoot>/<channel>/raw-*.j
 
 Any producer that appends JSONL works; OpenClaw is optional. WeChat is the reference channel because that is where the original setup ran.
 
+**Feishu / Lark** is a native OpenClaw channel: `openclaw channels login --channel feishu`, then add `feishu` to `inbox.channels`. **WorkBuddy** (Tencent) is not an OpenClaw channel; use `vault-kit` for the Markdown side, and feed messages through `examples/jsonl-bridge.mjs` if it can call a webhook. Full matrix: [`docs/CHANNELS.md`](docs/CHANNELS.md).
+
 ### Receipt rule
 
 Every archived message gets a receipt with a **path**:
@@ -212,6 +214,7 @@ scripts/hub-index.mjs    README indexes for large folders
 scripts/inbox-triage.mjs JSONL -> inbox drawers
 scripts/demo.mjs         throwaway end-to-end demo
 plugin/chat-inbox/       optional OpenClaw capture plugin (any channel)
+examples/jsonl-bridge.mjs  HTTP -> JSONL bridge for non-OpenClaw platforms
 launchd/                 macOS scheduling templates
 docs/                    method, inbox contract, setup
 ```

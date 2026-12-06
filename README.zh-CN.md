@@ -111,7 +111,9 @@ node bin/vault.mjs themes
 
 **回执规则：每条归档必须带路径。没有路径 = 没归档。**
 
-**不限微信。** 分拣脚本只认目录约定，`inbox.channels` 里写什么通道就分拣什么：`telegram`、`slack`、`discord`、`webchat`、`wechat` 都行。配了多个通道时，每行会标出来源。任何能追加 JSONL 的工具都能接入，OpenClaw 不是必须的。
+**不限微信。** 分拣脚本只认目录约定，`inbox.channels` 里写什么通道就分拣什么：`feishu`、`telegram`、`slack`、`discord`、`webchat`、`wechat` 都行。配了多个通道时，每行会标出来源。任何能追加 JSONL 的工具都能接入，OpenClaw 不是必须的。
+
+飞书是 OpenClaw 原生通道：`openclaw channels login --channel feishu`，再把 `feishu` 写进 `inbox.channels`。WorkBuddy（腾讯 AI 办公台）不是 OpenClaw 通道：知识库侧用 `vault-kit`；消息侧若有 webhook，走 `examples/jsonl-bridge.mjs` 转 JSONL。完整对照见 [`docs/CHANNELS.md`](docs/CHANNELS.md)。
 
 ## 让它长起来的规则
 
