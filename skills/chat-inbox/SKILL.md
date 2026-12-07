@@ -17,12 +17,21 @@ Bilingual skill for the one-entry inbox half of [llm-wiki-vault](https://github.
 
 ## Install / 安装
 
+Three routes, same files:
+
+- **ClawHub / OpenClaw:** `clawhub install chat-inbox`
+- **WorkBuddy / any SKILL.md agent:** download `chat-inbox.zip` from the latest GitHub release and use 技能 → 导入技能 → 选择 zip.
+- **From this repo:** use the `skills/chat-inbox/` folder as-is.
+
+Then, from the folder that contains this `SKILL.md`:
+
 ```bash
-clawhub install chat-inbox
 cp config.example.json vault.config.json
-# optional capture plugin:
+# optional capture plugin (OpenClaw only):
 openclaw plugins install --link "<skill-dir>/plugin/chat-inbox" --force
 ```
+
+Node.js 18+ is required to run the scripts.
 
 Scripts, the config example, and the optional OpenClaw plugin are bundled inside this skill folder. Run every command below from the folder that contains this `SKILL.md` (for example `skills/chat-inbox/`). · 脚本、配置样例和可选采集插件都已随 skill 打包；下面所有命令都在本 `SKILL.md` 所在目录执行（例如 `skills/chat-inbox/`）。
 

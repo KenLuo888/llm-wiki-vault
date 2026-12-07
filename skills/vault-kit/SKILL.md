@@ -17,11 +17,20 @@ Bilingual skill for the vault-maintenance half of [llm-wiki-vault](https://githu
 
 ## Install / 安装
 
+Three routes, same files:
+
+- **ClawHub / OpenClaw:** `clawhub install vault-kit`
+- **WorkBuddy / any SKILL.md agent:** download `vault-kit.zip` from the latest GitHub release and use 技能 → 导入技能 → 选择 zip.
+- **From this repo:** use the `skills/vault-kit/` folder as-is.
+
+Then, from the folder that contains this `SKILL.md`:
+
 ```bash
-clawhub install vault-kit
 cp config.example.json vault.config.json
 # edit vault / indexDirs / themes, or point VAULT_CONFIG at your config
 ```
+
+Node.js 18+ is required to run the scripts; no npm dependencies.
 
 Scripts and `config.example.json` are bundled inside this skill folder. Run every command below from the folder that contains this `SKILL.md` (for example `skills/vault-kit/`). · 脚本与配置样例已随 skill 打包；下面所有命令都在本 `SKILL.md` 所在目录执行（例如 `skills/vault-kit/`）。
 
