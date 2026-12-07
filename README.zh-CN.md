@@ -9,7 +9,7 @@
 [![Dependencies](https://img.shields.io/badge/dependencies-0-success.svg)](#)
 [![GitHub stars](https://img.shields.io/github/stars/KenLuo888/llm-wiki-vault?style=social)](https://github.com/KenLuo888/llm-wiki-vault/stargazers)
 
-[English](README.md) · 中文
+[官网](https://kenluo888.github.io/llm-wiki-vault/) · [下载最新版](https://github.com/KenLuo888/llm-wiki-vault/releases/latest) · [English](README.md) · 中文
 
 ![vault-kit 演示：跑完整条流水线，得到索引、孤儿页报告和待编译队列](docs/demo.gif)
 

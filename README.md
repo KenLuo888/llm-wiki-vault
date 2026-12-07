@@ -9,7 +9,7 @@
 [![Dependencies](https://img.shields.io/badge/dependencies-0-success.svg)](#)
 [![GitHub stars](https://img.shields.io/github/stars/KenLuo888/llm-wiki-vault?style=social)](https://github.com/KenLuo888/llm-wiki-vault/stargazers)
 
-English · [中文](README.zh-CN.md)
+[Website](https://kenluo888.github.io/llm-wiki-vault/) · [Releases](https://github.com/KenLuo888/llm-wiki-vault/releases/latest) · English · [中文](README.zh-CN.md)
 
 ![vault-kit demo: run the pipeline, get indexes, orphan reports and an ingest queue](docs/demo.gif)
 
