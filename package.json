@@ -1,14 +1,52 @@
 {
   "name": "llm-wiki-vault",
   "version": "1.0.0",
-  "description": "Turn an Obsidian vault into a self-growing knowledge base: deterministic indexes, orphan and ingest reports, and a one-entry chat inbox.",
+  "description": "Turn an Obsidian vault into a knowledge base that maintains itself: folder indexes, orphan and ingest reports, theme hubs, and a one-entry chat inbox.",
   "type": "module",
-  "bin": { "vault-kit": "bin/vault.mjs" },
+  "bin": {
+    "vault-kit": "bin/vault.mjs"
+  },
+  "files": [
+    "bin",
+    "scripts",
+    "skills",
+    "docs",
+    "plugin",
+    "examples",
+    "launchd",
+    "config.example.json",
+    "maintain.sh",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
   "scripts": {
     "demo": "node scripts/demo.mjs",
     "test": "node scripts/demo.mjs"
   },
-  "engines": { "node": ">=18" },
-  "license": "MIT",
-  "keywords": ["obsidian", "knowledge-base", "llm", "wiki", "pkm", "second-brain", "inbox"]
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KenLuo888/llm-wiki-vault.git"
+  },
+  "homepage": "https://github.com/KenLuo888/llm-wiki-vault#readme",
+  "bugs": {
+    "url": "https://github.com/KenLuo888/llm-wiki-vault/issues"
+  },
+  "keywords": [
+    "obsidian",
+    "knowledge-base",
+    "second-brain",
+    "pkm",
+    "markdown",
+    "note-taking",
+    "wiki",
+    "inbox",
+    "llm",
+    "automation",
+    "cli"
+  ],
+  "license": "MIT"
 }

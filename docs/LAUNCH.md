@@ -6,7 +6,7 @@ Repository: https://github.com/KenLuo888/llm-wiki-vault
 
 ## Positioning
 
-**One line:** An Obsidian/Markdown vault that maintains itself, plus a one-entry chat inbox that sorts messages into drawers.
+**One line:** An Obsidian vault that maintains itself — folder indexes, orphan reports and an ingest queue, zero dependencies. (The one-entry chat inbox is an optional extra.)
 
 **Problem first:** vaults accumulate but do not compile; pages become orphans; decisions disappear into chat scroll.
 
