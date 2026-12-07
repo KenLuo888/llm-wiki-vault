@@ -43,6 +43,10 @@ No dependencies. Node 18+. Works on a plain Markdown folder; Obsidian is optiona
 
 ## 30-second demo
 
+**No terminal:** download the ZIP from [Releases](https://github.com/KenLuo888/llm-wiki-vault/releases/latest), unzip it, then double-click `demo.command` (macOS) or `demo.bat` (Windows). On macOS, right-click -> Open the first time.
+
+**CLI:**
+
 ```bash
 git clone https://github.com/KenLuo888/llm-wiki-vault.git
 cd llm-wiki-vault
@@ -52,8 +56,6 @@ node scripts/demo.mjs
 The demo builds a **throwaway vault**, runs the whole pipeline, and prints what it generated. It never touches your notes.
 
 You should see folder indexes, an orphan report (`total=8 orphans=2`), an ingest queue, theme hubs, and a list of generated files.
-
-**No terminal?** Download the source ZIP from [Releases](https://github.com/KenLuo888/llm-wiki-vault/releases/latest), unzip it, then double-click `demo.command` (macOS) or `demo.bat` (Windows). On macOS, right-click -> Open the first time.
 
 ## Quick start
 

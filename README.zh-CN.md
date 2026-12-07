@@ -43,6 +43,10 @@
 
 ## 30 秒演示
 
+**不想开终端：** 从 [Releases](https://github.com/KenLuo888/llm-wiki-vault/releases/latest) 下载源码 ZIP，解压后双击 `demo.command`（macOS）或 `demo.bat`（Windows）。macOS 第一次打开需右键 → 打开。
+
+**命令行：**
+
 ```bash
 git clone https://github.com/KenLuo888/llm-wiki-vault.git
 cd llm-wiki-vault
@@ -52,8 +56,6 @@ node scripts/demo.mjs
 演示会建一个**临时库**，跑完整条流水线并打印生成结果，**不碰你的笔记**。
 
 你会看到：目录索引、孤儿页报告（`total=8 orphans=2`）、待编译队列、主题枢纽，以及一份生成文件清单。
-
-**不想开终端？** 从 [Releases](https://github.com/KenLuo888/llm-wiki-vault/releases/latest) 下载源码 ZIP，解压后双击 `demo.command`（macOS）或 `demo.bat`（Windows）。macOS 第一次打开需右键 → 打开。
 
 ## 快速开始
 
