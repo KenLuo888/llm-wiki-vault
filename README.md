@@ -53,6 +53,8 @@ The demo builds a **throwaway vault**, runs the whole pipeline, and prints what 
 
 You should see folder indexes, an orphan report (`total=8 orphans=2`), an ingest queue, theme hubs, and a list of generated files.
 
+**No terminal?** Download the source ZIP from [Releases](https://github.com/KenLuo888/llm-wiki-vault/releases/latest), unzip it, then double-click `demo.command` (macOS) or `demo.bat` (Windows). On macOS, right-click -> Open the first time.
+
 ## Quick start
 
 **1. Point it at your vault**

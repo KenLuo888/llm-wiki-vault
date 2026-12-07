@@ -53,6 +53,8 @@ node scripts/demo.mjs
 
 你会看到：目录索引、孤儿页报告（`total=8 orphans=2`）、待编译队列、主题枢纽，以及一份生成文件清单。
 
+**不想开终端？** 从 [Releases](https://github.com/KenLuo888/llm-wiki-vault/releases/latest) 下载源码 ZIP，解压后双击 `demo.command`（macOS）或 `demo.bat`（Windows）。macOS 第一次打开需右键 → 打开。
+
 ## 快速开始
 
 **1. 指向你的库**
